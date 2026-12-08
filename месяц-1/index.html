@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Итоговый тест за месяц по всем постам за 30 дней из канала Toxic English: 30 вопросов, разбор ошибок и ссылки на посты.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://toxicenglish.toxicenglish.workers.dev/og.png">
+<meta property="og:title" content="Тест за месяц | Toxic English">
+<meta property="og:description" content="30 вопросов по всем постам канала за 30 дней. Выбирай и вписывай ответы, результат видно сразу.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b1d22'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23c6ff00'/%3E%3C/svg%3E"><title>Тест за месяц | Toxic English</title>
+<style>
+  :root { --bg:#1b1d22; --card:#262930; --text:#f2f2f2; --muted:#9aa0ab; --lime:#c6ff00; --pink:#ff5c8a; --ok:#37d67a; --bad:#ff5c5c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .brand { font-weight: 800; letter-spacing: 1px; color: var(--muted); font-size: 14px; }
+  .count { color: var(--muted); font-size: 14px; }
+  .bar { height: 8px; background: #33363f; border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--lime); transition: width .3s; }
+  .card { background: var(--card); border-radius: 18px; padding: 22px 18px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; color: #15171b; background: var(--lime); border-radius: 99px; padding: 3px 12px; margin-bottom: 14px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 22px; line-height: 1.3; margin: 0 0 18px; font-weight: 700; }
+  p { line-height: 1.5; margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .opts { display: grid; gap: 10px; }
+  button, .btn { font: inherit; cursor: pointer; border: 0; border-radius: 12px; }
+  .opt { text-align: left; padding: 14px 16px; background: #31343d; color: var(--text); font-size: 17px; border: 2px solid transparent; }
+  .opt:hover:not(:disabled) { border-color: var(--lime); }
+  .opt.right { background: rgba(55,214,122,.18); border-color: var(--ok); }
+  .opt.wrong { background: rgba(255,92,92,.18); border-color: var(--bad); }
+  .opt:disabled { cursor: default; }
+  .row { display: flex; gap: 10px; }
+  input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 13px 14px; border-radius: 12px; border: 2px solid #3d414b; background: #1b1d22; color: var(--text); }
+  input[type=text]:focus { outline: none; border-color: var(--lime); }
+  input.right { border-color: var(--ok); }
+  input.wrong { border-color: var(--bad); }
+  .primary { background: var(--lime); color: #15171b; font-weight: 800; padding: 13px 20px; font-size: 17px; }
+  .primary:disabled { opacity: .4; cursor: default; }
+  .ghost { background: transparent; color: var(--text); border: 2px solid #4a4e59; padding: 12px 18px; font-size: 16px; }
+  .fb { margin-top: 16px; padding: 14px 16px; border-radius: 12px; line-height: 1.5; }
+  .fb.ok { background: rgba(55,214,122,.14); border-left: 5px solid var(--ok); }
+  .fb.no { background: rgba(255,92,92,.14); border-left: 5px solid var(--bad); }
+  .fb b.v { font-size: 18px; }
+  a { color: var(--lime); }
+  .next { margin-top: 16px; }
+  .score { font-size: 56px; font-weight: 900; color: var(--lime); line-height: 1; margin: 6px 0 12px; }
+  .mist { margin: 14px 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .mist li { background: #31343d; border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+  .mist b { color: var(--pink); }
+  .mist .you { color: var(--bad); font-weight: 700; text-decoration: line-through; }
+  .mist .rt { color: var(--ok); font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  footer { margin-top: 22px; text-align: center; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--lime); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand">TOXIC ENGLISH</div><div class="count" id="count"></div></header>
+  <div class="bar"><i id="bar"></i></div>
+  <main class="card" id="card"></main>
+  <footer>Слова из постов канала. <a href="https://telegra.ph/Slovarik--Toksik-inglish-11-03" target="_blank" rel="noopener">Словарик</a></footer>
+</div>
+
+<script>
+// Questions live here. type: "choice" (options + answer index) or "type" (accepted answers, case/punctuation ignored).
+// post = number of the channel post that explains the word (link in feedback).
+const QUESTIONS = [
+  // Пост 36 (08.11): Не переводи дословно
+  { type: "choice", tag: "break a leg", q: "Перед выступлением друг говорит тебе: «Break a leg!» Что он имеет в виду?", options: ["Удачи!", "Не упади со сцены", "Сломай ногу, чтобы не выступать"], answer: 0,
+    why: "Break a leg – пожелание удачи перед выступлением. Дословно не переводится.", post: 36 },
+  { type: "type", tag: "don't sweat it", q: "Впиши слово: Don't ____ it, it's no big deal. (не парься)", answers: ["sweat"],
+    why: "Don't sweat it – не переживай, не парься, ничего страшного.", post: 36 },
+
+  // Пост 40 (09.11): put down
+  { type: "choice", tag: "put down", q: "«This book is so good that I can't put it down.» Что значит can't put it down?", options: ["не могу оторваться", "не могу её найти", "не могу её купить"], answer: 0,
+    why: "Put down – положить, отложить. Про книгу can't put it down значит «не оторваться».", post: 40 },
+
+  // Пост 43 (10.11): I think you mean…
+  { type: "choice", tag: "I think you mean…", q: "Собеседник оговорился и сказал ерунду. Как вежливо его поправить?", options: ["I think you mean…", "You're full of shit", "Spill the beans"], answer: 0,
+    why: "I think you mean… («кажется, вы имеете в виду…») – вежливый способ поправить оговорку.", post: 43 },
+
+  // Пост 45 (11.11): skill issue
+  { type: "choice", tag: "skill issue", q: "Друг проиграл катку и ноет, что виноваты лаги. Ты отвечаешь: «Sounds like a skill issue.» Что ты имеешь в виду?", options: ["Ты просто плохо играешь", "У тебя плохой интернет", "Игру надо чинить"], answer: 0,
+    why: "Skill issue – «проблема в твоих навыках», а не в игре. Колкость в ответ на отговорки.", post: 45 },
+
+  // Пост 47 (11.11): How are you?
+  { type: "choice", tag: "How are you?", q: "Коллега мимоходом спрашивает: «Hey, how are you?» Что лучше ответить?", options: ["Good, you?", "Подробно рассказать про здоровье и дела", "Промолчать"], answer: 0,
+    why: "How are you? – скорее приветствие, чем вопрос о жизни. Ждут короткий ответ вроде Good, you?", post: 47 },
+
+  // Пост 49 (12.11): Does a bear shit in the woods?
+  { type: "type", tag: "Does a bear shit in the woods?", q: "– Will you come to the party? – Does a bear shit in the ____? (ещё бы!)", answers: ["woods"],
+    why: "Does a bear shit in the woods? – «ещё бы!», «а то!». Фраза грубая, в приличном обществе так не говорят.", post: 49 },
+
+  // Пост 54 (13.11): touch grass
+  { type: "type", tag: "touch grass", q: "You've been online for ten hours. Go ____ grass. (выйди на улицу, оторвись от экрана)", answers: ["touch"],
+    why: "Touch grass – «оторвись от экрана и выйди в реальный мир».", post: 54 },
+
+  // Пост 56 (14.11): make up
+  { type: "choice", tag: "make up", q: "«Atoms make up everything.» В чём каламбур шутки из поста про учёных и атомы?", options: ["make up = и «составлять», и «выдумывать»", "make up = и «ломать», и «чинить»", "make up = и «искать», и «прятать»"], answer: 0,
+    why: "Make up – и «составлять» (атомы составляют всё), и «выдумывать» (врут во всём).", post: 56 },
+
+  // Пост 60 (16.11): slapstick
+  { type: "choice", tag: "slapstick", q: "Что такое slapstick?", options: ["Комедия на падениях и тортах в лицо", "Настольная игра на скорость реакции", "Драка двух боксёров на ринге"], answer: 0,
+    why: "Slapstick – комедия с пощёчинами, падениями и пирогами в лицо вроде «Тома и Джерри» и «Мистера Бина».", post: 60 },
+
+  // Пост 62 (17.11): hangry
+  { type: "type", tag: "hangry", q: "He skipped breakfast and now he's yelling at the printer. He's totally ____. (злой от голода)", answers: ["hangry"],
+    why: "Hangry = hungry + angry: когда не поел и срываешься на всех вокруг.", post: 62 },
+
+  // Пост 66 (17.11): Disturbed – A Reason to Fight
+  { type: "type", tag: "worth + -ing", q: "Поставь глагол watch в нужную форму: That concert is definitely worth ____. (стоит посмотреть)", answers: ["watching"],
+    why: "После worth глагол идёт с окончанием -ing, без to (worth watching).", post: 66 },
+  { type: "choice", tag: "give up / give in", q: "Чем отличается give in от give up?", options: ["give in – уступить/не устоять, give up – сдаться/бросить", "give in – подняться снова, give up – взять под контроль", "Это полные синонимы, разницы нет"], answer: 0,
+    why: "Give up – сдаться или бросить дело; give in – уступить давлению или искушению.", post: 66 },
+
+  // Пост 68 (18.11): walk on eggshells
+  { type: "type", tag: "walk on eggshells", q: "Закончи идиому: When the boss is in a bad mood, everyone has to walk on ____. (ходить на цыпочках)", answers: ["eggshells", "egg shells"],
+    why: "Walk on eggshells – бояться лишний раз пикнуть рядом с вспыльчивым человеком. Дословно «ходить по яичной скорлупе».", post: 68 },
+
+  // Пост 70 (18.11): be on a first-name basis
+  { type: "choice", tag: "be on a first-name basis", q: "Ты говоришь: «I'm on a first-name basis with the mechanic.» Что это значит?", options: ["Мы давно на «ты» и знаем друг друга по имени", "Я работаю у него стажёром первый месяц", "Мы постоянно путаем имена друг друга"], answer: 0,
+    why: "Be on a first-name basis – быть на «ты», знать по имени (часто с иронией: бываешь где-то так часто, что уже свой).", post: 70 },
+
+  // Пост 72 (19.11): my hands are tied
+  { type: "choice", tag: "my hands are tied", q: "Поддержка банка пишет: «I'd love to cancel the fee, but my hands are tied.» Что это значит?", options: ["Правила не дают это сделать", "У оператора сегодня выходной", "Они потеряли твою заявку"], answer: 0,
+    why: "My hands are tied – «у меня связаны руки»: мешают правила, контракт или закон, а не просто лень.", post: 72 },
+
+  // Пост 74 (19.11): ghosts vs goats
+  { type: "choice", tag: "ghosts vs goats", q: "На слух [ɡoʊsts] и [ɡoʊts] легко перепутать, как в интервью с Джонни Деппом. Что значит goats?", options: ["козы", "призраки", "гости"], answer: 0,
+    why: "Goats [ɡoʊts] – козы, а ghosts [ɡoʊsts] – призраки. Разница всего в одном звуке s.", post: 74 },
+
+  // Пост 76 (20.11): eloquent
+  { type: "choice", tag: "eloquent", q: "«After that scandal, his ____ silence told us everything.» Какое слово из #5dollarword подойдёт?", options: ["eloquent", "hangry", "cringey"], answer: 0,
+    why: "Eloquent – красноречивый. В посте отдельно есть выражение an eloquent silence – молчание, которое сказало больше любой речи.", post: 76 },
+
+  // Пост 78 (22.11): lie through your teeth
+  { type: "type", tag: "lie through your teeth", q: "Впиши предлог: He said he forgot his wallet at home, lying ____ his teeth. (нагло врал)", answers: ["through", "in"],
+    why: "Сейчас говорят lie through your teeth (нагло врать, врать в глаза). Старая форма lie in your teeth встречается в словарях.", post: 78 },
+
+  // Пост 80 (23.11): Как ругаются в игровом чате
+  { type: "choice", tag: "get paired up with", q: "«Why do I always get paired up with bots?» На что жалуется игрок в Fortnite?", options: ["Что ему вечно попадаются слабые напарники", "Что у него отключили интернет", "Что игра не запускается без микрофона"], answer: 0,
+    why: "Get paired up with – попасть в команду с кем-то случайно; bots – так зовут слабых игроков.", post: 80 },
+
+  // Пост 82 (24.11): sympathy
+  { type: "choice", tag: "sympathy", q: "Хочешь сказать девушке «ты мне нравишься». Какая фраза НЕ подойдёт?", options: ["I have a lot of sympathy for you", "I'm really into you", "I have a crush on you"], answer: 0,
+    why: "Sympathy – сочувствие и жалость, а не «симпатия». Про «нравишься» говорят I like you, I'm into you или I have a crush on you.", post: 82 },
+
+  // Пост 87 (26.11): the "I know a guy" guy
+  { type: "choice", tag: "the \"I know a guy\" guy", q: "На любую проблему друг отвечает: «I know a guy.» Что это значит?", options: ["У него везде есть сомнительный «человечек»", "Он сам ничего не умеет и переводит тему", "Он пытается познакомить тебя с коллегами"], answer: 0,
+    why: "I know a guy – «у меня есть человечек», обычно с намёком, что способ не совсем чистый.", post: 87 },
+
+  // Пост 89 (28.11): delulu
+  { type: "type", tag: "delulu", q: "He hasn't texted her in a year, yet he thinks they're getting married. He's totally ____. (в розовых очках)", answers: ["delulu", "delusional"],
+    why: "Delulu – сокращение от delusional: человек в розовых очках (в шутку, среди своих; полная форма delusional звучит обиднее).", post: 89 },
+
+  // Пост 91 (28.11): kinda / sorta
+  { type: "type", tag: "kinda / sorta", q: "Как носитель в быстрой речи сжимает «kind of» в одно разговорное слово? I'm ____ busy.", answers: ["kinda"],
+    why: "Kinda = kind of, sorta = sort of («типа», «вроде», «как бы»). В деловом письме оставляют полные kind of и sort of.", post: 91 },
+
+  // Пост 93 (29.11): nonchalant
+  { type: "choice", tag: "nonchalant", q: "У человека внутри паника, но он спокойно пьёт кофе и пожимает плечами. Как его описать?", options: ["nonchalant", "delulu", "slapstick"], answer: 0,
+    why: "Nonchalant – невозмутимый, делает вид, что ему всё равно (в отличие от calm – просто спокойный).", post: 93 },
+
+  // Пост 95 (30.11): spill the beans
+  { type: "type", tag: "spill the beans", q: "Закончи идиому: I told you it was a surprise, why did you spill the ____? (проболтаться)", answers: ["beans"],
+    why: "Spill the beans – проболтаться, сдать секрет (можно и нарочно). Если случайно – ещё говорят let the cat out of the bag.", post: 95 },
+
+  // Пост 97 (01.12): nickel-and-dime
+  { type: "choice", tag: "nickel-and-dime", q: "Авиакомпания продала дешёвый билет, а потом взяла доплату за место, багаж, воду и даже салфетку. Как это называется?", options: ["nickel-and-dime", "throw someone under the bus", "walk on eggshells"], answer: 0,
+    why: "Nickel-and-dime – обдирать по мелочи (буквально 5 и 10 центов за каждую деталь, hidden fees).", post: 97 },
+
+  // Пост 99 (02.12): blatant lie
+  { type: "choice", tag: "blatant lie", q: "«I don't even know her!» – говорит он, держа её за руку. Какое сочетание из #combo подходит сюда?", options: ["blatant lie", "white lie", "eloquent silence"], answer: 0,
+    why: "Blatant lie – наглое враньё в глаза, когда даже не пытаются прятать. White lie – мелкая и безобидная ложь вроде «Классная стрижка!».", post: 99 },
+  { type: "choice", tag: "white lie", q: "Друг постригся ужасно, но ты говоришь: «Выглядит круто!» Как называется такая безобидная ложь?", options: ["white lie", "blatant lie", "full of shit"], answer: 0,
+    why: "White lie – мелкая и безобидная ложь, чтобы не обидеть человека.", post: 99 },
+
+  // Пост 101 (05.12): throw someone under the bus
+  { type: "type", tag: "throw someone under the bus", q: "Впиши слово: Both of us missed the deadline, don't throw me under the ____! (не подставляй меня)", answers: ["bus"],
+    why: "Throw someone under the bus – подставить своего, сдать с потрохами, чтобы спасти себя.", post: 101 }
+];
+
+const card = document.getElementById("card");
+const barEl = document.getElementById("bar");
+const countEl = document.getElementById("count");
+let list = [], idx = 0, score = 0, mistakes = [], locked = false;
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => s.toLowerCase().replace(/[.,!?;:"'’]/g, "").replace(/\s+/g, " ").trim();
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const link = q => q.post ? ` <a href="https://t.me/Toksik_English/${q.post}" target="_blank" rel="noopener">Пост в канале</a>` : "";
+
+function start(questions) {
+  list = shuffle(questions).map(q => q.type === "choice" ? withShuffledOptions(q) : q);
+  idx = 0; score = 0; mistakes = []; render();
+}
+function withShuffledOptions(q) {
+  const correct = q.options[q.answer];
+  const opts = shuffle(q.options);
+  return Object.assign({}, q, { options: opts, answer: opts.indexOf(correct) });
+}
+function setProgress() {
+  barEl.style.width = (idx / list.length * 100) + "%";
+  countEl.textContent = idx < list.length ? `Вопрос ${idx + 1} из ${list.length}` : "Готово";
+}
+function render() {
+  setProgress();
+  if (idx >= list.length) return finish();
+  const q = list[idx]; locked = false;
+  let body = `<span class="tag">${q.type === "choice" ? "Выбери ответ" : "Впиши ответ"}</span><h2>${esc(q.q)}</h2>`;
+  if (q.type === "choice") {
+    body += `<div class="opts">` + q.options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("") + `</div>`;
+  } else {
+    body += `<div class="row"><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Твой ответ"><button class="primary" id="check">Проверить</button></div>`;
+  }
+  body += `<div id="fb"></div>`;
+  card.innerHTML = body;
+  if (q.type === "choice") card.querySelectorAll(".opt").forEach(b => b.onclick = () => answerChoice(+b.dataset.i));
+  else {
+    const inp = document.getElementById("ans"); inp.focus();
+    document.getElementById("check").onclick = answerType;
+    inp.onkeydown = e => { if (e.key === "Enter") answerType(); };
+  }
+}
+function feedback(ok, q, extra, given) {
+  const fb = document.getElementById("fb");
+  const last = idx === list.length - 1;
+  fb.innerHTML = `<div class="fb ${ok ? "ok" : "no"}"><b class="v">${ok ? "✅ Верно!" : "❌ Неверно."}</b> ${extra || ""}<br>${esc(q.why)}${link(q)}</div>
+    <div class="next"><button class="primary" id="next">${last ? "Результат" : "Дальше"}</button></div>`;
+  const n = document.getElementById("next"); n.focus();
+  n.onclick = () => { idx++; render(); };
+  if (ok) score++; else mistakes.push({ q: q, given: given });
+}
+function answerChoice(i) {
+  if (locked) return; locked = true;
+  const q = list[idx], ok = i === q.answer;
+  card.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  feedback(ok, q, ok ? "" : `Правильный ответ: <b>${esc(q.options[q.answer])}</b>.`, q.options[i]);
+}
+function answerType() {
+  if (locked) return;
+  const inp = document.getElementById("ans"), val = norm(inp.value);
+  if (!val) { inp.focus(); return; }
+  locked = true; const q = list[idx], ok = q.answers.map(norm).includes(val);
+  inp.disabled = true; inp.classList.add(ok ? "right" : "wrong"); document.getElementById("check").disabled = true;
+  feedback(ok, q, ok ? "" : `Правильный ответ: <b>${esc(q.answers[0])}</b>.`, inp.value.trim());
+}
+function finish() {
+  const n = list.length, pct = Math.round(score / n * 100);
+  const verdict = pct === 100 ? "Без единой ошибки. Респект." : pct >= 70 ? "Хороший результат, слова за месяц остались в голове." : pct >= 40 ? "Неплохо, но есть что освежить." : "Не страшно: загляни в Словарик и пройди ещё раз.";
+  let html = `<span class="tag">Результат</span><h1>${score} из ${n}</h1><div class="score">${pct}%</div><p>${verdict}</p>`;
+  if (mistakes.length) {
+    html += `<p class="muted">Над чем стоит поработать:</p><ul class="mist">` + mistakes.map(m => { const q = m.q, right = q.type === "choice" ? q.options[q.answer] : q.answers[0]; return `<li><b>${esc(q.tag)}</b><br><span class="muted">${esc(q.q)}</span><br>Ты ответил: <span class="you">${esc(m.given)}</span><br>Правильно: <span class="rt">${esc(right)}</span><br>${esc(q.why)}${link(q)}</li>`; }).join("") + `</ul>`;
+  }
+  html += `<div class="actions"><button class="primary" id="again">Пройти заново</button>` + (mistakes.length ? `<button class="ghost" id="redo">Повторить ошибки</button>` : "") + `</div>`;
+  card.innerHTML = html;
+  document.getElementById("again").onclick = () => start(QUESTIONS);
+  const r = document.getElementById("redo"); if (r) r.onclick = () => start(mistakes.map(m => m.q));
+}
+function intro() {
+  barEl.style.width = "0"; countEl.textContent = "";
+  card.innerHTML = `<span class="tag">Тест за месяц</span><h1>Что ты запомнил за первый месяц?</h1>
+    <p class="muted">${QUESTIONS.length} вопросов по всем постам за 30 дней. Где-то выбираешь вариант, где-то вписываешь ответ. После каждого ответа сразу видно, верно или нет, и почему.</p>
+    <div class="actions"><button class="primary" id="go">Начать</button></div>`;
+  document.getElementById("go").onclick = () => start(QUESTIONS);
+}
+intro();
+</script>
+</body>
+</html>
